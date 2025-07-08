@@ -10,7 +10,7 @@
                 full_name = @fullName,
                 email = @email,
                 username = @username,
-                password_hash = @password,
+                password_real = @password,
                 phone_prefix = @phonePrefix,
                 phone = @phone,
                 id_app_role = @idAppRole,

@@ -1,5 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
-using asiastencias_api.Common.Helpers;
+﻿using Npgsql;
 
 
 namespace asiastencias_api.DataBase
@@ -9,11 +8,12 @@ namespace asiastencias_api.DataBase
 		public static string GetConnectionString()
 		{
 			var dbHost = Environment.GetEnvironmentVariable("DB_HOST");
+			var dbPort = Environment.GetEnvironmentVariable("DB_PORT");
 			var dbName = Environment.GetEnvironmentVariable("DB_NAME");
 			var dbUser = Environment.GetEnvironmentVariable("DB_USER");
 			var dbPassword = Environment.GetEnvironmentVariable("DB_PASSWORD");
 
-			return $"Server={dbHost};Database={dbName};User Id={dbUser};Password={dbPassword};Encrypt=False;";
+			return $"Host={dbHost};Port={dbPort};Database={dbName};Username={dbUser};Password={dbPassword};SSL Mode=Require";
 		}
 	}
 
@@ -23,7 +23,7 @@ namespace asiastencias_api.DataBase
 		{
 			try
 			{
-				using (var connection = new SqlConnection(ConnectionStrings.GetConnectionString()))
+				using (var connection = new NpgsqlConnection(ConnectionStrings.GetConnectionString()))
 				{
 					connection.Open();
 					if (connection.State == System.Data.ConnectionState.Open)
@@ -54,9 +54,9 @@ namespace asiastencias_api.DataBase
 
 	public class DB : Idb
 	{
-		public SqlConnection db()
+		public NpgsqlConnection db()
 		{
-			return new SqlConnection(ConnectionStrings.GetConnectionString());
+			return new NpgsqlConnection(ConnectionStrings.GetConnectionString());
 		}
 
 	}

@@ -1,6 +1,6 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using Npgsql;
 
 public interface Idb
 {
-	SqlConnection db();
+	NpgsqlConnection db();
 }

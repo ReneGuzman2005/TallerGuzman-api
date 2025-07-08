@@ -1,5 +1,6 @@
 ﻿
 
+using asiastencias_api.Common.PasswordHashService;
 using asiastencias_api.Src.Module.Accounts.Domain;
 
 using asiastencias_api.Src.Module.Accounts.Domain.Interfaces;
@@ -14,12 +15,14 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 		public DeleteAccountApplication(IAccountRepository repository)
 		{
 			AccountRepository = repository;
+
 		}
 
 		public async Task<ApiResponse<ApiRespondeId>> deleteAccount(IDeleteAcccountInterface data)
 		{
 			try
 			{
+
 				var result = await AccountRepository.deleteAccount(data);
 
 				if (!result)

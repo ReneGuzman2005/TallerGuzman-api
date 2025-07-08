@@ -1,0 +1,12 @@
+﻿namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models.querys
+{
+	public class DeleteAccessTokenQuery
+	{
+		public static string DeleteToken() =>
+			@"
+            DELETE FROM tg_access_token
+            WHERE id = @id
+              AND deleted_at IS NULL;
+            ";
+	}
+}

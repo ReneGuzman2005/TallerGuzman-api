@@ -9,7 +9,7 @@ namespace asiastencias_api.Src.Module.Accounts.Domain.Models
 		public string? fullName { get; set; }
 		public string? email { get; set; }
 		public string? username { get; set; }
-		public string? password { get; set; }
+		public string? passwordHash { get; set; }
 		public Boolean? isActive { get; set; }
 		public int? phonePrefix { get; set; }
 		public int? phone { get; set; }

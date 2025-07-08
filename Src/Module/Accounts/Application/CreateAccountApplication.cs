@@ -1,8 +1,7 @@
-﻿
-
-using asiastencias_api.Src.Module.Accounts.Domain;
+﻿using asiastencias_api.Src.Module.Accounts.Domain;
 
 using asiastencias_api.Src.Module.Accounts.Domain.Interfaces;
+using asiastencias_api.Src.Module.Accounts.Domain.Models;
 
 
 namespace asiastencias_api.Src.Module.Accounts.Application
@@ -22,6 +21,17 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 			{
 				var result = await AccountRepository.createAccount(data);
 
+
+				var checkUsernameExistsResult = await AccountRepository.checkUsernameExists(new CheckUsernameExistsModels { username = data.username });
+
+				if (checkUsernameExistsResult)
+				{
+					return new ApiResponse<ApiRespondeId>(
+						false,
+						"Lo sentimos, pero el nombre de **USUARIO** que has elegido ya está registrado. Por favor, intenta con otro.",
+						409
+					);
+				}
 				if (!result.success)
 				{
 					return new ApiResponse<ApiRespondeId>

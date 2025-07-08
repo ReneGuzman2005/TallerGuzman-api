@@ -9,9 +9,6 @@
 				SET deleted_at = CURRENT_TIMESTAMP
 
 				WHERE id = @id
-				  AND username = @username
-				  AND password_hash = @password;
-
 			";
 	}
 }
