@@ -1,7 +1,5 @@
 using asiastencias_api.DataBase;
 
-using asiastencias_api.Routes;
-
 using asiastencias_api.common.middleware;
 
 using asiastencias_api.Common.PasswordHashService;
@@ -49,6 +47,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseAuthorization();
 
-AppMapRoutes.RegisterAllRoutes(app);
+app.MapControllers();
 
 app.Run();

@@ -6,6 +6,8 @@ using asiastencias_api.Src.Module.Accounts.Infrastructure.Dtos;
 
 namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 {
+	[ApiController]
+	[Route("v1/account")]
 	public class AccountController : ControllerBase
 	{
 
@@ -56,6 +58,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 			var result = await createAccountApplication.CreateAccount(element);
 			return StatusCode(result.StatusCode, result);
 		}
+
 		[HttpPost("login")]
 		public async Task<IActionResult> Login([FromBody] LoginDtos bodyDtos)
 		{
