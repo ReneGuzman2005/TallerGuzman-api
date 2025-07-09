@@ -8,9 +8,9 @@
 		string? username { get; set; }
 		string? passwordHash { get; set; }
 		Boolean? isActive { get; set; }
-		int? phonePrefix { get; set; }
-		int? phone { get; set; }
-		DateTime? cratedAt { get; set; }
+		string? phonePrefix { get; set; }
+		string? phone { get; set; }
+		DateTime? createdAt { get; set; }
 		int? idAppRole { get; set; }
 		int? idAppGender { get; set; }
 	}

@@ -4,7 +4,7 @@
 namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Dtos
 {
 
-	public class UpdateAccountBodyDtos : UpdateAccountModel
+	public class UpdateAccountBodyDtos
 	{
 		[StringValidator(3, 100)]
 		public string fullName { get; set; }
@@ -25,7 +25,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Dtos
 
 	}
 
-	public class UpdateAccountParamDtos : UpdateAccountModel
+	public class UpdateAccountParamDtos
 	{
 		[Required]
 		[IdValidator]

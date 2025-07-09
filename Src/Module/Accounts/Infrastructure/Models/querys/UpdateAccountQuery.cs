@@ -10,11 +10,9 @@
                 full_name = @fullName,
                 email = @email,
                 username = @username,
-                password_real = @password,
+                password_hash = @password,
                 phone_prefix = @phonePrefix,
                 phone = @phone,
-                id_app_role = @idAppRole,
-                id_app_gender = @idAppGender,
                 updated_at = CURRENT_TIMESTAMP
 
             WHERE id = @id;

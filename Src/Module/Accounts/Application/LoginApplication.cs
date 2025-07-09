@@ -26,15 +26,16 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 				var result = await AccountRepository.login(data);
 
 
-				if (!result.success)
+				if (result == null)
 				{
 					return new ApiResponse<ILoginResultInterface>
-						(
-							false,
-							"Usuario no encontrado",
-							500
-						);
+					(
+						false,
+						"Usuario no encontrado",
+						404
+					);
 				}
+
 				var passwordMatch = passwordService.VerifyPassword(data.password, result.passwordHash);
 
 				if (!passwordMatch)

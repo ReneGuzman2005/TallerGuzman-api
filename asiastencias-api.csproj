@@ -32,7 +32,9 @@
 		<Folder Include="Src\Module\Employment\Application\" />
 		<Folder Include="Src\Module\Employment\Domain\interfaces\" />
 		<Folder Include="Src\Module\Employment\Domain\models\" />
-		<Folder Include="Src\Module\Employment\Infrastructure\" />
+		<Folder Include="Src\Module\Employment\Infrastructure\Models\" />
+		<Folder Include="Src\Module\Employment\Infrastructure\Controllers\" />
+		<Folder Include="Src\Module\Employment\Infrastructure\Dtos\" />
 	</ItemGroup>
 
 	<ItemGroup>

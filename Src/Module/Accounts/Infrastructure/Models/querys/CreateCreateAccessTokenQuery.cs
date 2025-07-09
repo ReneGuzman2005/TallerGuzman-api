@@ -7,18 +7,14 @@
             INSERT INTO tg_access_token
             (
                 access_token,
-                id_account,
-                username,
-                id_app_role,
-                created_at
+                expires_at,
+                id_tg_account
             )
             VALUES
             (
                 @accessToken,
-                @idAccount,
-                @username,
-                @idAppRole,
-                CURRENT_TIMESTAMP
+                @expiresAt,
+                @idAccount
             )
             RETURNING access_token;
             ";

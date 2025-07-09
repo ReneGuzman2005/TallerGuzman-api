@@ -2,42 +2,33 @@ using asiastencias_api.DataBase;
 
 using asiastencias_api.common.middleware;
 
-using asiastencias_api.Common.PasswordHashService;
-using asiastencias_api.Common.TokenService;
-
+using asiastencias_api.Src.Module;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// variables de entorno desde .env
+// Cargar variables de entorno desde el archivo .env (asegúrate que la ruta sea correcta)
 DotNetEnv.Env.Load("credenciales.env");
 
-builder.Services.AddSingleton<TokenService>(sp =>
-	new TokenService(Environment.GetEnvironmentVariable("JWT_SECRET_KEY"))
-);
-
-builder.Services.AddSingleton<PasswordHashService>();
-
-//mantiene conexion
+// Mantener conexión
 VerificationDB.VeryficationConnection();
 
 builder.Services.AddScoped<Idb, DB>();
+builder.Services.AddAccountsModule(builder.Configuration);
 
 // Add services to the container.
 builder.Services.AddControllers();
 
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-
 var app = builder.Build();
 
-
-// middlewares control de Exception
+// Middlewares
 app.UseMiddleware<ErrorHandlingMiddleware>();
 app.UseMiddleware<loggingMiddleware>();
 
-// Configure the HTTP request pipeline.
+// Swagger UI solo en desarrollo
 if (app.Environment.IsDevelopment())
 {
 	app.UseSwagger();

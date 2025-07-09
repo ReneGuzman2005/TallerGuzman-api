@@ -10,10 +10,10 @@ namespace asiastencias_api.Src.Module.Accounts.Domain.Models
 		public string? email { get; set; }
 		public string? username { get; set; }
 		public string? passwordHash { get; set; }
-		public Boolean? isActive { get; set; }
-		public int? phonePrefix { get; set; }
-		public int? phone { get; set; }
-		public DateTime? cratedAt { get; set; }
+		public bool? isActive { get; set; }
+		public string? phonePrefix { get; set; }
+		public string? phone { get; set; }
+		public DateTime? createdAt { get; set; }
 		public int? idAppRole { get; set; }
 		public int? idAppGender { get; set; }
 	}

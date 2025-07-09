@@ -13,8 +13,8 @@
                 tg_account
             WHERE
                 username = @username
-                AND deleted_at IS NULL
-            LIMIT 1;
+                AND deleted_at IS NULL;
             ";
+
 	}
 }

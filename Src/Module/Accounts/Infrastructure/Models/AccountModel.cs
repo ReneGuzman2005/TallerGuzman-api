@@ -93,14 +93,16 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 					data.idAppRole.ToString()
 				);
 
+				DateTime expiresAt = DateTime.UtcNow.AddHours(1);
+
 				using var connection = db.db();
 
 				var parament = new
 				{
 					accessToken = accessToken,
-					username = data.username,
-					idAppRole = data.idAppRole,
+					expiresAt = expiresAt,
 					idAccount = data.idAccount
+
 				};
 
 				var accessTokenResult = await connection.ExecuteScalarAsync<string?>(CreateCreateAccessTokenQuery.CreateToken(), parament);
@@ -123,14 +125,11 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 			try
 			{
 				using var connection = db.db();
-				var parament = new LogintWithModel
-				{
-					username = data.username,
-					password = data.password,
-				};
+				var parament = new LogintWithModel { username = data.username };
 
 				var result = await connection.QueryFirstOrDefaultAsync<LoginResultWithModel>(LoginQuery.login(), parament);
 
+				Console.WriteLine(result);
 				if (result == null)
 				{
 					return new LoginResultWithModel { success = false };
