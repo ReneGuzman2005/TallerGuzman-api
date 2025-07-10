@@ -8,13 +8,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <Compile Remove="dependenciesInterface\**" />
-	  <Content Remove="dependenciesInterface\**" />
-	  <EmbeddedResource Remove="dependenciesInterface\**" />
-	  <None Remove="dependenciesInterface\**" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
 		<PackageReference Include="Dapper" Version="2.1.66" />
 		<PackageReference Include="DotNetEnv" Version="3.1.1" />
