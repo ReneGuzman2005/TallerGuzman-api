@@ -10,9 +10,9 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 
 		public readonly IAccountRepository AccountRepository;
 
-		public DeleteAccessTokenApplication(IAccountRepository repository)
+		public DeleteAccessTokenApplication(IAccountRepository _accountRepository)
 		{
-			AccountRepository = repository;
+			AccountRepository = _accountRepository;
 		}
 
 		public async Task<ApiResponse<ApiRespondeId>> deleteAccessToken(IDeleteAccessTokenInterface data)

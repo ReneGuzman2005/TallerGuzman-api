@@ -9,9 +9,9 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 	{
 		public readonly IAccountRepository AccountRepository;
 
-		public UpdateAccountApplication(IAccountRepository repository)
+		public UpdateAccountApplication(IAccountRepository _accountRepository)
 		{
-			AccountRepository = repository;
+			AccountRepository = _accountRepository;
 		}
 
 		public async Task<ApiResponse<ApiRespondeId>> updateAccount(IUpdateAcccountInterface data)

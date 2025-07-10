@@ -14,7 +14,7 @@
 
 	public interface ICreateAccountResultInterface
 	{
-		Boolean success { get; set; }
+		bool success { get; set; }
 		int? id { get; set; }
 	}
 }

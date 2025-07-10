@@ -12,9 +12,9 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 		private readonly PasswordHashService passwordService;
 
 
-		public LoginApplication(IAccountRepository repository, PasswordHashService _passwordService)
+		public LoginApplication(IAccountRepository _accountRepository, PasswordHashService _passwordService)
 		{
-			AccountRepository = repository;
+			AccountRepository = _accountRepository;
 			passwordService = _passwordService;
 
 		}

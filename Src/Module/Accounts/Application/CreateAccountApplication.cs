@@ -10,9 +10,9 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 	{
 		public readonly IAccountRepository AccountRepository;
 
-		public CreateAccountApplication(IAccountRepository repository)
+		public CreateAccountApplication(IAccountRepository _accountRepository)
 		{
-			AccountRepository = repository;
+			AccountRepository = _accountRepository;
 		}
 
 		public async Task<ApiResponse<ApiRespondeId>> CreateAccount(ICreateAcccountInterface data)

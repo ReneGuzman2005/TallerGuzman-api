@@ -12,9 +12,9 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 	{
 		public readonly IAccountRepository AccountRepository;
 
-		public DeleteAccountApplication(IAccountRepository repository)
+		public DeleteAccountApplication(IAccountRepository _accountRepository)
 		{
-			AccountRepository = repository;
+			AccountRepository = _accountRepository;
 
 		}
 
