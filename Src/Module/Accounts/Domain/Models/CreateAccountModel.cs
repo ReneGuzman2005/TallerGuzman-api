@@ -17,7 +17,7 @@ namespace asiastencias_api.Src.Module.Accounts.Domain.Models
 
 	public class CreateAccountResultModel : ICreateAccountResultInterface
 	{
-		public Boolean success { get; set; }
+		public bool success { get; set; }
 		public int? id { get; set; }
 	}
 }

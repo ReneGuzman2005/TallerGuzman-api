@@ -7,7 +7,7 @@ using asiastencias_api.Src.Module.Accounts.Domain.Interfaces;
 
 using asiastencias_api.Src.Module.Accounts.Domain.Models;
 
-using asiastencias_api.Src.Module.Accounts.Infrastructure.Models.querys;
+using asiastencias_api.Src.Module.Accounts.Infrastructure.Models.Querys;
 
 
 namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
@@ -129,7 +129,6 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 
 				var result = await connection.QueryFirstOrDefaultAsync<LoginResultWithModel>(LoginQuery.login(), parament);
 
-				Console.WriteLine(result);
 				if (result == null)
 				{
 					return new LoginResultWithModel { success = false };
@@ -202,6 +201,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 					id = data.id,
 				};
 				var result = await connection.ExecuteAsync(DeleteAccountQuery.DeleteAccount(), paramet);
+
 				return result > 0;
 			}
 			catch (Exception ex)

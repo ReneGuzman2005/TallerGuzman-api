@@ -1,4 +1,4 @@
-﻿namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models.querys
+﻿namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models.Querys
 {
 	public class LoginQuery
 	{

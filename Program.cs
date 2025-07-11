@@ -1,8 +1,8 @@
 using asiastencias_api.DataBase;
 
 using asiastencias_api.common.middleware;
-
 using asiastencias_api.Src.Module;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,11 +13,10 @@ DotNetEnv.Env.Load("credenciales.env");
 VerificationDB.VeryficationConnection();
 
 builder.Services.AddScoped<Idb, DB>();
-builder.Services.AddAccountsModule(builder.Configuration);
+builder.Services.AddProjectServices(builder.Configuration);
 
 // Add services to the container.
 builder.Services.AddControllers();
-
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -25,14 +24,17 @@ builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 // Configura la URL para que escuche en todos los interfaces en el puerto 80
+/*
 app.Urls.Clear();
 app.Urls.Add("http://0.0.0.0:80");
-
 // Mapear controladores (si usas API MVC)
 app.MapControllers();
 
 // Ruta simple para probar que la app responde
 app.MapGet("/", () => "API asiastencias funcionando");
+*/
+
+
 
 // Middlewares
 app.UseMiddleware<ErrorHandlingMiddleware>();

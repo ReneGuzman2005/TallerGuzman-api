@@ -1,4 +1,6 @@
 ﻿
+using asiastencias_api.Src.Module.Employment.Infrastructure.Config;
+
 namespace asiastencias_api.Src.Module
 {
 	public static class DependencyInjection
@@ -6,7 +8,7 @@ namespace asiastencias_api.Src.Module
 		public static void AddProjectServices(this IServiceCollection services, IConfiguration configuration)
 		{
 			services.AddAccountsModule(configuration);
-			// Y así los demás módulos…
+			services.AddEmploymentModule();
 		}
 	}
 }

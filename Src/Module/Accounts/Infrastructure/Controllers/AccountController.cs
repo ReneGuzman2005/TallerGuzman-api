@@ -62,19 +62,19 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 		[HttpPost("login")]
 		public async Task<IActionResult> Login([FromBody] LoginDtos bodyDtos)
 		{
+
+			if (!ModelState.IsValid)
+				return BadRequest(ModelState);
+
+			var element = new LogintWithModel
 			{
-				if (!ModelState.IsValid)
-					return BadRequest(ModelState);
+				username = bodyDtos.username,
+				password = bodyDtos.password
+			};
 
-				var element = new LogintWithModel
-				{
-					username = bodyDtos.username,
-					password = bodyDtos.password
-				};
+			var result = await loginApplication.login(element);
+			return StatusCode(result.StatusCode, result);
 
-				var result = await loginApplication.login(element);
-				return StatusCode(result.StatusCode, result);
-			}
 		}
 
 		[HttpGet]
