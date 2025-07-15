@@ -7,7 +7,7 @@
 		string username { get; set; }
 		string password { get; set; }
 		int phonePrefix { get; set; }
-		int phone { get; set; }
+		string phone { get; set; }
 		int idAppRole { get; set; }
 		int idAppGender { get; set; }
 	}
