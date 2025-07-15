@@ -3,6 +3,5 @@
 	public class ApiRespondeId
 	{
 		public int? Id { get; set; }
-
 	}
 }

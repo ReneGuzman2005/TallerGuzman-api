@@ -26,7 +26,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Dtos
 
 		[Required]
 		[PhoneValidator]
-		public int phone { get; set; }
+		public string phone { get; set; }
 
 		[IdValidator]
 		public int idAppRole { get; set; }
