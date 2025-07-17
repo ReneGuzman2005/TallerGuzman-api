@@ -10,6 +10,7 @@
 	{
 		bool success { get; set; }
 		int? idAccount { get; set; }
+		string username { get; set; }
 		string passwordHash { get; set; }
 		bool isActive { get; set; }
 		int? idAppRole { get; set; }

@@ -81,6 +81,7 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 				{
 					success = result.success,
 					idAccount = result.idAccount,
+					username = data.username,
 					passwordHash = result.passwordHash,
 					isActive = result.isActive,
 					idAppRole = result.idAppRole,
