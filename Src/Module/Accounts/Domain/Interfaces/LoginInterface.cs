@@ -14,6 +14,6 @@
 		string passwordHash { get; set; }
 		bool isActive { get; set; }
 		int? idAppRole { get; set; }
-
+		public string? accessToken { get; set; }
 	}
 }
