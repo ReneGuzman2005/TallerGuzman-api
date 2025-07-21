@@ -2,7 +2,7 @@
 
 namespace asiastencias_api.Src.Module.Employment.Infrastructure.Dtos
 {
-	public class ReadEmploymentDtos : ReadEmploymentModel
+	public class ReadEmploymentParamsDtos
 	{
 		[Required]
 		[IdValidator]

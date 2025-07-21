@@ -2,7 +2,7 @@
 {
 	public class ReadAccountQuery
 	{
-		public static string ReadAccount =>
+		public static string ReadAccount() =>
 			@"
             SELECT
                 id,

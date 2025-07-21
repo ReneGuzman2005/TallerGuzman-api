@@ -17,8 +17,6 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 		public readonly Idb db;
 		private readonly TokenService tokenService;
 		private readonly PasswordHashService passwordHashService;
-
-
 		public AccountModel(Idb _db, TokenService _tokenService, PasswordHashService _passwordHashService)
 		{
 			db = _db;
@@ -151,7 +149,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 			{
 				using var connection = db.db();
 
-				var result = await connection.QueryAsync<ReadAccountModel>(ReadAccountQuery.ReadAccount);
+				var result = await connection.QueryAsync<ReadAccountModel>(ReadAccountQuery.ReadAccount());
 
 				return result.ToList<IReadAcccountsResultInterface>();
 			}

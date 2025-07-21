@@ -15,6 +15,7 @@ namespace asiastencias_api.Common.Validators
 			ErrorMessage = "El valor debe ser mayor que 0.";
 		}
 	}
+
 	/// <summary>
 	/// Valida que una cadena tenga una longitud mínima y máxima.
 	/// </summary>
@@ -42,6 +43,29 @@ namespace asiastencias_api.Common.Validators
 			if (value == null) return true; // Lo maneja [Required]
 			var phone = value.ToString();
 			return Regex.IsMatch(phone, @"^\d{8}$");
+		}
+	}
+
+	/// <summary>
+	/// Valida que un valor decimal sea mayor que 0.
+	/// </summary>
+	public class DecimalValidator : ValidationAttribute
+	{
+		public DecimalValidator()
+		{
+			ErrorMessage = "El valor debe ser mayor que 0.";
+		}
+
+		public override bool IsValid(object value)
+		{
+			if (value == null) return true; // Se valida por separado con [Required]
+
+			if (decimal.TryParse(value.ToString(), out var result))
+			{
+				return result > 0;
+			}
+
+			return false;
 		}
 	}
 }

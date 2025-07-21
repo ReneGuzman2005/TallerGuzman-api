@@ -22,13 +22,6 @@
 
 	<ItemGroup>
 		<Folder Include="Common\Log\" />
-		<Folder Include="Src\Module\EmploymentSalary\Application\" />
-		<Folder Include="Src\Module\EmploymentSalary\Domain\Interfaces\" />
-		<Folder Include="Src\Module\EmploymentSalary\Domain\models\" />
-		<Folder Include="Src\Module\EmploymentSalary\Infrastructure\Controllers\" />
-		<Folder Include="Src\Module\EmploymentSalary\Infrastructure\Dtos\" />
-		<Folder Include="Src\Module\EmploymentSalary\Infrastructure\Models\Querys\" />
-		<Folder Include="Src\Module\EmploymentSalary\Infrastructure\Config\" />
 		<Folder Include="Src\Module\Employment\Application\" />
 		<Folder Include="Src\Module\Employment\Domain\interfaces\" />
 		<Folder Include="Src\Module\Employment\Domain\models\" />

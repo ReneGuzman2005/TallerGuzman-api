@@ -19,15 +19,6 @@ namespace asiastencias_api.Src.Module.Employment.Application
 			{
 				var result = await EmploymentRepository.readEmployment(data);
 
-				if (!result.isVerifi)
-				{
-					return new ApiResponse<IReadEmploymentResultInterface>(
-						false,
-						"Empleado no activo/verifiaca",
-						404
-					);
-				}
-
 				if (result == null)
 				{
 					return new ApiResponse<IReadEmploymentResultInterface>(

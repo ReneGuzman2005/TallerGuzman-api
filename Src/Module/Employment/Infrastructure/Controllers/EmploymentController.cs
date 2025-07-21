@@ -44,8 +44,8 @@ namespace asiastencias_api.Src.Module.Employment.Infrastructure.Controllers
 			return StatusCode(result.StatusCode, result);
 		}
 
-		[HttpGet("{id}")]
-		public async Task<IActionResult> readEmployment([FromRoute] ReadEmploymentDtos paramsDtos)
+		[HttpGet("{idAccount}")]
+		public async Task<IActionResult> readEmployment([FromRoute] ReadEmploymentParamsDtos paramsDtos)
 		{
 			if (!ModelState.IsValid)
 				return BadRequest(ModelState);

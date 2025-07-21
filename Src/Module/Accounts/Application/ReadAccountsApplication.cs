@@ -15,7 +15,7 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 			AccountRepository = _accountRepository;
 		}
 
-		public async Task<ApiResponse<List<IReadAcccountsResultInterface>>> ReadAccount()
+		public async Task<ApiResponse<List<IReadAcccountsResultInterface>>> readAccount()
 		{
 			try
 			{

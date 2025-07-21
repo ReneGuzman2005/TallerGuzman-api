@@ -80,7 +80,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 		[HttpGet]
 		public async Task<IActionResult> ReadAccounts()
 		{
-			var result = await readAccountsApplication.ReadAccount();
+			var result = await readAccountsApplication.readAccount();
 			return Ok(result);
 		}
 

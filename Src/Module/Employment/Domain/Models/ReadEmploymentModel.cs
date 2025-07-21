@@ -9,10 +9,11 @@ namespace asiastencias_api.Src.Module.Employment.Domain.Models
 
 	public class ReadEmploymentResultModel : IReadEmploymentResultInterface
 	{
+		public int id { get; set; }
 		public string fullName { get; set; }
 		public string email { get; set; }
 		public string phone_prefix { get; set; }
 		public string phone { get; set; }
-		public bool isVerifi { get; set; }
+		public bool isVerified { get; set; }
 	}
 }

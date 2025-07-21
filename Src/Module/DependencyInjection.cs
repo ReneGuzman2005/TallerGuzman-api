@@ -1,5 +1,6 @@
 ﻿
 using asiastencias_api.Src.Module.Employment.Infrastructure.Config;
+using asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Config;
 
 namespace asiastencias_api.Src.Module
 {
@@ -9,6 +10,7 @@ namespace asiastencias_api.Src.Module
 		{
 			services.AddAccountsModule(configuration);
 			services.AddEmploymentModule();
+			services.AddEmploymentsSalaryModule();
 		}
 	}
 }

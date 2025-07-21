@@ -1,6 +1,20 @@
 ﻿.vs/
 bin/
 obj/
+
 # Logs
 /Common/Logs/
+
+# Entornos
 *.env
+
+# Docker
+Dockerfile
+
+# Archivos de publicación
+.publish/
+out/
+build/
+
+# temporal
+Program.cs

@@ -7,10 +7,11 @@
 
 	public interface IReadEmploymentResultInterface
 	{
+		int id { get; set; }
 		string fullName { get; set; }
 		string email { get; set; }
 		string phone_prefix { get; set; }
 		string phone { get; set; }
-		bool isVerifi { get; set; }
+		bool isVerified { get; set; }
 	}
 }
