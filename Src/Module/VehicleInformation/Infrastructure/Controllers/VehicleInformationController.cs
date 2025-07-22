@@ -1,0 +1,102 @@
+﻿using asiastencias_api.Src.Module.VehicleInformation.Application;
+using asiastencias_api.Src.Module.VehicleInformation.Domain.Models;
+using asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Dtos;
+
+
+namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Controllers
+{
+	[ApiController]
+	[Route("v1/vehicleInformation")]
+	public class VehicleInformationController : ControllerBase
+	{
+		private readonly CreateVehicleInformationApplication createVehicleInformationApplication;
+		private readonly ReadVehicleInformationApplication readVehicleInformationApplication;
+		private readonly UpdateVehicleInformationApplication updateVehicleInformationApplication;
+		private readonly DeleteVehicleInformationApplication deleteVehicleInformationApplication;
+
+		public VehicleInformationController
+			(
+				CreateVehicleInformationApplication _createVehicleInformationApp,
+				ReadVehicleInformationApplication _readVehicleInformationApp,
+				UpdateVehicleInformationApplication _updateVehicleInformationApp,
+				DeleteVehicleInformationApplication _deleteVehicleInformationApp
+			)
+		{
+			createVehicleInformationApplication = _createVehicleInformationApp;
+			readVehicleInformationApplication = _readVehicleInformationApp;
+			updateVehicleInformationApplication = _updateVehicleInformationApp;
+			deleteVehicleInformationApplication = _deleteVehicleInformationApp;
+		}
+
+		[HttpPost]
+		public async Task<IActionResult> createVehicleInformation([FromBody] CreateVehicleInformationDtos bodyDtos)
+		{
+			if (!ModelState.IsValid)
+				return BadRequest(ModelState);
+
+			var element = new CreateVehicleInformationModel
+			{
+				plates = bodyDtos.plates,
+				owner = bodyDtos.owner,
+				description = bodyDtos.description
+			};
+
+			var result = await createVehicleInformationApplication.createVehicleInformation(element);
+			return StatusCode(result.StatusCode, result);
+		}
+
+		[HttpGet("{id}")]
+		public async Task<IActionResult> readVehicleInformation([FromRoute] ReadVehicleInformationParamsDtos paramDtos)
+		{
+			if (!ModelState.IsValid)
+				return BadRequest(ModelState);
+
+			var element = new ReadVehicleInformationModel
+			{
+				id = paramDtos.id
+			};
+
+			var result = await readVehicleInformationApplication.readVehicleInformation(element);
+
+			if (result.Data == null)
+			{
+				return StatusCode(result.StatusCode, result);
+			}
+
+			return Ok(result);
+		}
+
+		[HttpPut("{id}")]
+		public async Task<IActionResult> updateVehicleInformation([FromRoute] UpdateVehicleInformationParamsDtos paramDtos, [FromBody] UpdateVehicleInformationBodyDtos bodyDtos)
+		{
+			if (!ModelState.IsValid)
+				return BadRequest(ModelState);
+
+			var element = new UpdateVehicleInformationModel
+			{
+				id = paramDtos.id,
+				plates = bodyDtos.plates,
+				owner = bodyDtos.owner,
+				description = bodyDtos.description
+			};
+
+			var result = await updateVehicleInformationApplication.updateVehicleInformation(element);
+			return StatusCode(result.StatusCode, result);
+		}
+
+		[HttpDelete("{id}")]
+		public async Task<IActionResult> deleteVehicleInformation([FromRoute] DeleteVehicleInformationDtos paramDtos)
+		{
+			if (!ModelState.IsValid)
+				return BadRequest(ModelState);
+
+			var element = new DeleteVehicleInformationModel
+			{
+				id = paramDtos.id,
+			};
+
+			var result = await deleteVehicleInformationApplication.deleteVehicleInformation(element);
+			return StatusCode(result.StatusCode, result);
+		}
+	}
+}

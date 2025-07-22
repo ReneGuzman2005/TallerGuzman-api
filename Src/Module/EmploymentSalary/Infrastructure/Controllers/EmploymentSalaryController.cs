@@ -1,7 +1,6 @@
 ﻿using asiastencias_api.Src.Module.EmploymentSalary.Application;
 using asiastencias_api.Src.Module.EmploymentSalary.Domain.models;
 using asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Dtos;
-using Sprache;
 
 namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Controllers
 {
