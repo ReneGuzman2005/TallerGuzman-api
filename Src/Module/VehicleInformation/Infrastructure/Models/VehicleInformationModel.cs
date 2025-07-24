@@ -65,6 +65,23 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Models
 			}
 		}
 
+		public async Task<List<IReadAllVehicleInformationResultInterface>> readAllVehicleInformation()
+		{
+			try
+			{
+				using var connection = db.db();
+
+				var result = await connection.QueryAsync<ReadAllVehicleInformationModel>(ReadAllVehicleInformationQuery.ReadAllVehicleInformation());
+
+				return result.ToList<IReadAllVehicleInformationResultInterface>();
+			}
+			catch (Exception ex)
+			{
+				logHelper.WriteLog(ex.Message, "------ERROR----- MODEL.readAccount");
+				throw;
+			}
+		}
+
 		public async Task<bool> updateVehicleInformation(IUpdateVehicleInformationInterface data)
 		{
 			try

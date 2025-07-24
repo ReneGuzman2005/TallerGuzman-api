@@ -10,9 +10,9 @@
 					plates,
 					owner,
 					description,
-					TO_CHAR(entry_date, 'MM/DD/YYYY') AS EntryDate,
-					TO_CHAR(closure_date, 'MM/DD/YYYY') AS ClosureDate,
-					TO_CHAR(created_at, 'MM/DD/YYYY') AS CreatedAt
+					TO_CHAR(entry_date, 'DD/MM/YYYY') AS EntryDate,
+					TO_CHAR(closure_date, 'DD/MM/YYYY') AS ClosureDate,
+					TO_CHAR(created_at, 'DD/MM/YYYY') AS CreatedAt
 
 				FROM tg_vehicle_information
 

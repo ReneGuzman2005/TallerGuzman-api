@@ -12,6 +12,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Config
 
 			services.AddScoped<CreateVehicleInformationApplication>();
 			services.AddScoped<ReadVehicleInformationApplication>();
+			services.AddScoped<ReadAllVehicleInformationApplication>();
 			services.AddScoped<UpdateVehicleInformationApplication>();
 			services.AddScoped<DeleteVehicleInformationApplication>();
 		}

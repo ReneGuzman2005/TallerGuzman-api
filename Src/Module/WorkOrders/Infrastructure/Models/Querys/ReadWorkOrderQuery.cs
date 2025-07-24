@@ -7,12 +7,12 @@
             SELECT
                 tg_work_orders.id,
                 tg_work_orders.status,
-                tg_work_orders.closure_date AS closureDate,
-                tg_work_orders.created_at AS createdAt,
+                TO_CHAR(tg_work_orders.closure_date, 'DD/MM/YYYY') AS ClosureDate,
+                TO_CHAR(tg_work_orders.created_at, 'DD/MM/YYYY') AS CreatedAt,
                 tg_work_orders.id_tg_vehicle_information AS idVehicleInformation,
                 tg_vehicle_information.plates AS plates,
                 tg_vehicle_information.owner AS owner,
-    			COALESCE(SUM(tg_work_order_descriptions.amount), 0) AS amountTotal
+    			COALESCE(SUM(tg_work_order_descriptions.amount), 0) AS totalAmount
 
 
             FROM tg_work_orders
@@ -35,3 +35,4 @@
 			    tg_vehicle_information.owner;";
 	}
 }
+

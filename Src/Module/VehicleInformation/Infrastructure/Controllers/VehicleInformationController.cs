@@ -11,6 +11,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Controll
 	{
 		private readonly CreateVehicleInformationApplication createVehicleInformationApplication;
 		private readonly ReadVehicleInformationApplication readVehicleInformationApplication;
+		private readonly ReadAllVehicleInformationApplication readAllVehicleInformationApplication;
 		private readonly UpdateVehicleInformationApplication updateVehicleInformationApplication;
 		private readonly DeleteVehicleInformationApplication deleteVehicleInformationApplication;
 
@@ -18,12 +19,14 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Controll
 			(
 				CreateVehicleInformationApplication _createVehicleInformationApp,
 				ReadVehicleInformationApplication _readVehicleInformationApp,
+				ReadAllVehicleInformationApplication _readAllVehicleInformationApp,
 				UpdateVehicleInformationApplication _updateVehicleInformationApp,
 				DeleteVehicleInformationApplication _deleteVehicleInformationApp
 			)
 		{
 			createVehicleInformationApplication = _createVehicleInformationApp;
 			readVehicleInformationApplication = _readVehicleInformationApp;
+			readAllVehicleInformationApplication = _readAllVehicleInformationApp;
 			updateVehicleInformationApplication = _updateVehicleInformationApp;
 			deleteVehicleInformationApplication = _deleteVehicleInformationApp;
 		}
@@ -43,6 +46,12 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Controll
 
 			var result = await createVehicleInformationApplication.createVehicleInformation(element);
 			return StatusCode(result.StatusCode, result);
+		}
+		[HttpGet]
+		public async Task<IActionResult> readAllVehicleInformation()
+		{
+			var result = await readAllVehicleInformationApplication.readAllVehicleInformation();
+			return Ok(result);
 		}
 
 		[HttpGet("{id}")]

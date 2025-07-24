@@ -50,7 +50,7 @@ namespace asiastencias_api.Src.Module.WorkOrder.Infrastructure.Models
 			{
 				using var connection = db.db();
 
-				var result = await connection.QueryAsync<ReadWorkOrderModel>(ReadWorkOrderQuery.ReadWorkOrder()); // Assuming a query to read all work orders
+				var result = await connection.QueryAsync<ReadWorkOrderModel>(ReadWorkOrderQuery.ReadWorkOrder());
 
 				return result.ToList<IReadWorkOrderInterface>();
 			}
