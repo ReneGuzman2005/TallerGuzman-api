@@ -54,8 +54,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Models
 					id = data.id
 				};
 
-				var result = await connection.QueryFirstOrDefaultAsync<ReadVehicleInformationResultModel>(
-					ReadVehicleInformationQuery.ReadVehicleInformationById(), parameters);
+				var result = await connection.QueryFirstOrDefaultAsync<ReadVehicleInformationResultModel>(ReadVehicleInformationQuery.ReadVehicleInformationById(), parameters);
 
 				return result;
 			}

@@ -9,6 +9,7 @@
 		    SET 
 				salary_month = @salaryMonth,
 				salary_hours = @salaryHours,
+				salary_extra_hours = @salaryExtraHours,
 				updated_at = CURRENT_TIMESTAMP
 
 			WHERE id = @id;";

@@ -2,6 +2,8 @@
 using asiastencias_api.Src.Module.Employment.Infrastructure.Config;
 using asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Config;
 using asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Config;
+using asiastencias_api.Src.Module.WorkOrder.Infrastructure.Config;
+using asiastencias_api.Src.Module.WorkOrdersDescriptions.Infrastructure.Config;
 
 namespace asiastencias_api.Src.Module
 {
@@ -13,6 +15,9 @@ namespace asiastencias_api.Src.Module
 			services.AddEmploymentModule();
 			services.AddEmploymentsSalaryModule();
 			services.AddVehicleInformationModule();
+			services.AddWorkOrderModule();
+			services.AddWorkOrderDescriptionsModule();
+
 		}
 	}
 }

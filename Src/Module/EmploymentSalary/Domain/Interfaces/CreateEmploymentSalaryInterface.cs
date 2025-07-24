@@ -3,10 +3,9 @@
 	public interface ICreateEmploymentSalaryInterface
 	{
 		int idEmployment { get; set; }
-
 		decimal salaryMonth { get; set; }
-
 		decimal salaryHours { get; set; }
+		decimal salaryExtraHours { get; set; }
 
 	}
 	public interface ICreateEmploymentSalaryResultInterface

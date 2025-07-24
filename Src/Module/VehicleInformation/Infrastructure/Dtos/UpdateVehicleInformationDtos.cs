@@ -17,7 +17,7 @@
 		public string owner { get; set; }
 
 
-		[StringValidator(10, 100)]
+		[StringValidator(5, 100)]
 		public string? description { get; set; }
 	}
 }

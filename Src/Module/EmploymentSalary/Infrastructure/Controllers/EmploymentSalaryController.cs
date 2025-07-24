@@ -40,7 +40,8 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Controller
 			{
 				idEmployment = bodyDtos.idEmployment,
 				salaryMonth = bodyDtos.salaryMonth,
-				salaryHours = bodyDtos.salaryHours
+				salaryHours = bodyDtos.salaryHours,
+				salaryExtraHours = bodyDtos.salaryExtraHours
 			};
 
 			var result = await createEmploymentSalaryApplication.createEmploymentSalary(element);
@@ -63,7 +64,8 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Controller
 			{
 				id = paramDtos.id,
 				salaryMonth = bodyDtos.salaryMonth,
-				salaryHours = bodyDtos.salaryHours
+				salaryHours = bodyDtos.salaryHours,
+				salaryExtraHours = bodyDtos.salaryExtraHours
 			};
 			var result = await updateEmploymentSalaryApplication.updateEmploymentSalary(element);
 			return StatusCode(result.StatusCode, result);
@@ -79,7 +81,8 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Controller
 				id = paramDtos.id,
 				idEmployment = bodyDtos.idEmployment,
 				salaryMonth = bodyDtos.salaryMonth,
-				salaryHours = bodyDtos.salaryHours
+				salaryHours = bodyDtos.salaryExtraHours,
+				salaryExtraHours = bodyDtos.salaryExtraHours
 			};
 			var result = await updateNewEmploymentSalaryApplication.updateNewEmploymentSalary(element);
 			return StatusCode(result.StatusCode, result);

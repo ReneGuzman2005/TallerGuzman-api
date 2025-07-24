@@ -8,6 +8,7 @@
 					(
 						salary_month,
 						salary_hours,
+						salary_extra_hours,
 						start_date, 
 						id_tg_employment
 					)
@@ -15,6 +16,7 @@
 					(
 						@salaryMonth,
 						@salaryHours,
+						@salaryExtraHours,
 						CURRENT_DATE,
 						@idEmployment
 					)

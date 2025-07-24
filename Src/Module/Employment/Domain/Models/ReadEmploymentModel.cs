@@ -2,12 +2,7 @@
 
 namespace asiastencias_api.Src.Module.Employment.Domain.Models
 {
-	public class ReadEmploymentModel : IReadEmploymentInterface
-	{
-		public int idAccount { get; set; }
-	}
-
-	public class ReadEmploymentResultModel : IReadEmploymentResultInterface
+	public class ReadAllEmploymentModel : IReadAllEmploymentResultInterface
 	{
 		public int id { get; set; }
 		public string fullName { get; set; }

@@ -13,6 +13,7 @@ DotNetEnv.Env.Load("credenciales.env");
 VerificationDB.VeryficationConnection();
 
 builder.Services.AddScoped<Idb, DB>();
+
 builder.Services.AddProjectServices(builder.Configuration);
 
 // Add services to the container.

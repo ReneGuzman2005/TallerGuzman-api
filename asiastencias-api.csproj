@@ -22,9 +22,6 @@
 
 	<ItemGroup>
 		<Folder Include="Common\Log\" />
-		<Folder Include="Src\Module\Employment\Application\" />
-		<Folder Include="Src\Module\Employment\Domain\interfaces\" />
-		<Folder Include="Src\Module\Employment\Domain\models\" />
 	</ItemGroup>
 
 	<ItemGroup>

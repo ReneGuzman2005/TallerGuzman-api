@@ -14,7 +14,6 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 
 		public async Task<ApiResponse<List<IReadEmploymentsSalaryResultInterface>>> readEmploymentSalary()
 		{
-
 			try
 			{
 				var result = await EmploymentSalaryRepository.readEmploymentsSalary();

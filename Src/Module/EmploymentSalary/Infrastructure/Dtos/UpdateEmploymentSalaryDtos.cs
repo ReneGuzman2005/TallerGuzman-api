@@ -11,6 +11,9 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Dtos
 		[DecimalValidator]
 		[Required]
 		public decimal? salaryHours { get; set; }
+		[DecimalValidator]
+		[Required]
+		public decimal? salaryExtraHours { get; set; }
 	}
 
 	public class UpdateEmploymentSalaryParamsDtos
@@ -18,6 +21,5 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Dtos
 		[IdValidator]
 		[Required]
 		public int? id { get; set; }
-
 	}
 }

@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
+﻿using System.Globalization;
 using System.Text.RegularExpressions;
 
 
@@ -66,6 +65,47 @@ namespace asiastencias_api.Common.Validators
 			}
 
 			return false;
+		}
+	}
+	public class DateValidatorAttribute : ValidationAttribute
+	{
+		private readonly string _dateFormat;
+
+		public DateValidatorAttribute(string dateFormat)
+		{
+			_dateFormat = dateFormat;
+		}
+
+		protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
+		{
+			if (value == null)
+			{
+				// Si el valor es nulo, y la propiedad es opcional (nullable), se considera válido.
+				// Si es requerido, se debe usar [Required] junto con este validador.
+				return ValidationResult.Success;
+			}
+
+			// Intentar convertir el valor a string, luego a DateTime
+			if (value is DateTime dateTime)
+			{
+				// Si ya es un DateTime, lo formateamos para compararlo con el formato deseado.
+				// Esto es útil si el binding del modelo ya lo convirtió.
+				string dateString = dateTime.ToString(_dateFormat, CultureInfo.InvariantCulture);
+				if (DateTime.TryParseExact(dateString, _dateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
+				{
+					return ValidationResult.Success;
+				}
+			}
+			else if (value is string dateStringValue)
+			{
+				// Si el valor es una cadena, intentar parsearla con el formato exacto.
+				if (DateTime.TryParseExact(dateStringValue, _dateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
+				{
+					return ValidationResult.Success;
+				}
+			}
+
+			return new ValidationResult($"El campo {validationContext.DisplayName} debe tener el formato de fecha '{_dateFormat}'.");
 		}
 	}
 }

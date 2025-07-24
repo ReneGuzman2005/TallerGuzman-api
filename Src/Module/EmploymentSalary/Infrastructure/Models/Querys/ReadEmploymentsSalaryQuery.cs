@@ -6,9 +6,10 @@
 			@"
             SELECT 
                 tg_employment_salary.id,
-                tg_employment.full_name AS fulName,
+                tg_employment.full_name AS fullName,
                 tg_employment_salary.salary_month AS salarymonth,
                 tg_employment_salary.salary_hours AS salaryHours,
+                tg_employment_salary.salary_extra_hours AS salaryExtraHours,
                 tg_employment_salary.start_date AS startDate,
     
             FLOOR((CURRENT_DATE - tg_employment_salary.start_date) / 15) AS paidFortnights

@@ -14,18 +14,21 @@ namespace asiastencias_api.Src.Module.Employment.Infrastructure.Controllers
 
 		private readonly CreateEmploymentApplication createEmploymentApplication;
 		private readonly ReadEmploymentApplication readEmploymentApplication;
+		private readonly ReadAllEmploymentApplication readAllEmploymentApplication;
 		private readonly DeleteEmploymentApplication deleteEmploymentApplication;
 
 		public EmploymentController(
 
 			CreateEmploymentApplication _createEmploymentApplication,
 			ReadEmploymentApplication _readEmploymentApplication,
+			ReadAllEmploymentApplication _readAllEmploymentApplication,
 			DeleteEmploymentApplication _deleteEmploymentApplication
 
 			)
 		{
 			createEmploymentApplication = _createEmploymentApplication;
 			readEmploymentApplication = _readEmploymentApplication;
+			readAllEmploymentApplication = _readAllEmploymentApplication;
 			deleteEmploymentApplication = _deleteEmploymentApplication;
 		}
 
@@ -43,7 +46,12 @@ namespace asiastencias_api.Src.Module.Employment.Infrastructure.Controllers
 			var result = await createEmploymentApplication.createEmployment(element);
 			return StatusCode(result.StatusCode, result);
 		}
-
+		[HttpGet]
+		public async Task<IActionResult> readAllEmployment()
+		{
+			var result = await readAllEmploymentApplication.readAllEmployment();
+			return StatusCode(result.StatusCode, result);
+		}
 		[HttpGet("{idAccount}")]
 		public async Task<IActionResult> readEmployment([FromRoute] ReadEmploymentParamsDtos paramsDtos)
 		{

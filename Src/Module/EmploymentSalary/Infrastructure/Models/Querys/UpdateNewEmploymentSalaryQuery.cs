@@ -13,6 +13,7 @@
             id_tg_employment, 
             salary_month, 
             salary_hours, 
+            salary_extra_hours, 
             start_date, 
             created_at
 
@@ -20,6 +21,7 @@
             @idEmployment, 
             @salaryMonth, 
             @salaryHours, 
+            @salaryExtraHours, 
             CURRENT_DATE, 
             CURRENT_TIMESTAMP
         );

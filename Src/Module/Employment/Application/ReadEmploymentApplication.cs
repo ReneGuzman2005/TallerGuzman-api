@@ -4,43 +4,35 @@ using asiastencias_api.Src.Module.Employment.Domain.Interfaces;
 
 namespace asiastencias_api.Src.Module.Employment.Application
 {
-	public class ReadEmploymentApplication
+	public class ReadAllEmploymentApplication
 	{
 		private readonly IEmploymentRepository EmploymentRepository;
 
-		public ReadEmploymentApplication(IEmploymentRepository _employmentRepository)
+		public ReadAllEmploymentApplication(IEmploymentRepository _employmentRepository)
 		{
 			EmploymentRepository = _employmentRepository;
 		}
 
-		public async Task<ApiResponse<IReadEmploymentResultInterface>> readEmployment(IReadEmploymentInterface data)
+		public async Task<ApiResponse<List<IReadAllEmploymentResultInterface>>> readAllEmployment()
 		{
 			try
 			{
-				var result = await EmploymentRepository.readEmployment(data);
+				var resultList = await EmploymentRepository.readAllEmployment();
 
-				if (result == null)
-				{
-					return new ApiResponse<IReadEmploymentResultInterface>(
-						false,
-						"Empleado no encontrado",
-						404
-					);
-				}
-
-				return new ApiResponse<IReadEmploymentResultInterface>(
+				return new ApiResponse<List<IReadAllEmploymentResultInterface>>(
 					true,
-					"exit",
-					200,
-					result
+					"Exit",
+					201,
+					resultList
 				);
+
 			}
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<IReadEmploymentResultInterface>(
+				return new ApiResponse<List<IReadAllEmploymentResultInterface>>(
 					false,
-					"Error al buscar Empleado.",
+					"Error al buscar Empleados.",
 					400
 				);
 			}

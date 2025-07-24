@@ -3,9 +3,8 @@
 	public interface IUpdateEmploymentSalaryInterface
 	{
 		int? id { get; set; }
-
 		decimal? salaryMonth { get; set; }
-
 		decimal? salaryHours { get; set; }
+		decimal? salaryExtraHours { get; set; }
 	}
 }

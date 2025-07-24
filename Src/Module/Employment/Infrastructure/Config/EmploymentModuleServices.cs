@@ -12,6 +12,7 @@ namespace asiastencias_api.Src.Module.Employment.Infrastructure.Config
 
 			services.AddScoped<CreateEmploymentApplication>();
 			services.AddScoped<ReadEmploymentApplication>();
+			services.AddScoped<ReadAllEmploymentApplication>();
 			services.AddScoped<DeleteEmploymentApplication>();
 		}
 	}

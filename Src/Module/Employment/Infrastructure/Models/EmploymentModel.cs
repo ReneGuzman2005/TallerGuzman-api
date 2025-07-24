@@ -44,7 +44,22 @@ namespace asiastencias_api.Src.Module.Employment.Infrastructure.Models
 				throw;
 			}
 		}
+		public async Task<List<IReadAllEmploymentResultInterface>> readAllEmployment()
+		{
+			try
+			{
+				using var connection = db.db();
 
+				var result = await connection.QueryAsync<ReadAllEmploymentModel>(ReadAllEmploymentQuery.ReadAllEmployment());
+
+				return result.ToList<IReadAllEmploymentResultInterface>();
+			}
+			catch (Exception ex)
+			{
+				logHelper.WriteLog(ex.Message, "------ERROR----- MODEL.readAllEmployment");
+				throw;
+			}
+		}
 		public async Task<IReadEmploymentResultInterface> readEmployment(IReadEmploymentInterface data)
 		{
 			try

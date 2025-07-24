@@ -1,11 +1,6 @@
 ﻿namespace asiastencias_api.Src.Module.Employment.Domain.Interfaces
 {
-	public interface IReadEmploymentInterface
-	{
-		int idAccount { get; set; }
-	}
-
-	public interface IReadEmploymentResultInterface
+	public interface IReadAllEmploymentResultInterface
 	{
 		int id { get; set; }
 		string fullName { get; set; }
