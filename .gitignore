@@ -6,8 +6,8 @@ obj/
 /Common/Logs/
 
 # Entornos
-*.env
-
+credenciales.env
+*.env          
 # Docker
 Dockerfile
 
@@ -18,3 +18,5 @@ build/
 
 # temporal
 Program.cs
+
+
