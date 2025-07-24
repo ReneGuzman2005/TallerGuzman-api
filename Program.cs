@@ -24,7 +24,7 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-/*
+
 // Configura la URL para que escuche en todos los interfaces en el puerto 80
 app.Urls.Clear();
 app.Urls.Add("http://0.0.0.0:80");
@@ -33,7 +33,7 @@ app.MapControllers();
 
 // Ruta simple para probar que la app responde
 app.MapGet("/", () => "API asiastencias funcionando");
-*/
+
 
 
 
