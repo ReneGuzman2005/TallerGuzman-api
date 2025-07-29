@@ -3,7 +3,7 @@
 
 namespace asiastencias_api.Src.Module.Accounts.Domain.Models
 {
-	public class DeleteAccountModel : IDeleteAcccountInterface
+	public class DeleteAccountModel : IDeleteAccountInterface
 	{
 		public int? id { get; set; }
 	}

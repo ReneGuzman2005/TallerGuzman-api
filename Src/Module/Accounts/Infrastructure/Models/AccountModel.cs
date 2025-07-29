@@ -46,7 +46,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 			}
 		}
 
-		public async Task<ICreateAccountResultInterface> createAccount(ICreateAcccountInterface data)
+		public async Task<ICreateAccountResultInterface> createAccount(ICreateAccountInterface data)
 		{
 			try
 			{
@@ -103,7 +103,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 
 				};
 
-				var accessTokenResult = await connection.ExecuteScalarAsync<string?>(CreateCreateAccessTokenQuery.CreateToken(), parament);
+				var accessTokenResult = await connection.ExecuteScalarAsync<string?>(CreateAccessTokenQuery.CreateToken(), parament);
 
 				return new CreateAccessTokenResultModel
 				{
@@ -143,7 +143,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 			}
 		}
 
-		public async Task<List<IReadAcccountsResultInterface>> readAccount()
+		public async Task<List<IReadAccountsResultInterface>> readAccount()
 		{
 			try
 			{
@@ -151,7 +151,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 
 				var result = await connection.QueryAsync<ReadAccountModel>(ReadAccountQuery.ReadAccount());
 
-				return result.ToList<IReadAcccountsResultInterface>();
+				return result.ToList<IReadAccountsResultInterface>();
 			}
 			catch (Exception ex)
 			{
@@ -160,7 +160,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 			}
 		}
 
-		public async Task<bool> updateAccount(IUpdateAcccountInterface data)
+		public async Task<bool> updateAccount(IUpdateAccountInterface data)
 		{
 			try
 			{
@@ -188,7 +188,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 			}
 		}
 
-		public async Task<bool> deleteAccount(IDeleteAcccountInterface data)
+		public async Task<bool> deleteAccount(IDeleteAccountInterface data)
 		{
 			try
 			{

@@ -14,7 +14,6 @@ namespace asiastencias_api.Common.Validators
 			ErrorMessage = "El valor debe ser mayor que 0.";
 		}
 	}
-
 	/// <summary>
 	/// Valida que una cadena tenga una longitud mínima y máxima.
 	/// </summary>
@@ -44,7 +43,6 @@ namespace asiastencias_api.Common.Validators
 			return Regex.IsMatch(phone, @"^\d{8}$");
 		}
 	}
-
 	/// <summary>
 	/// Valida que un valor decimal sea mayor que 0.
 	/// </summary>
@@ -106,6 +104,67 @@ namespace asiastencias_api.Common.Validators
 			}
 
 			return new ValidationResult($"El campo {validationContext.DisplayName} debe tener el formato de fecha '{_dateFormat}'.");
+		}
+	}
+	public class TimeSpanValidatorAttribute : ValidationAttribute
+	{
+		private readonly string _timeFormat;
+
+		public TimeSpanValidatorAttribute(string timeFormat)
+		{
+			_timeFormat = timeFormat;
+		}
+
+		protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
+		{
+			if (value == null)
+			{
+				// Si el valor es nulo y no es requerido, se considera válido.
+				return ValidationResult.Success;
+			}
+
+			if (value is TimeSpan timeSpan)
+			{
+				// Convertir TimeSpan a cadena según el formato
+				string timeString = timeSpan.ToString(_timeFormat, CultureInfo.InvariantCulture);
+
+				// Verificar si la conversión es exacta
+				if (TimeSpan.TryParseExact(timeString, _timeFormat, CultureInfo.InvariantCulture, out _))
+				{
+					return ValidationResult.Success;
+				}
+			}
+			else if (value is string timeStringValue)
+			{
+				// Si es una cadena, intentar parsearla al formato exacto.
+				if (TimeSpan.TryParseExact(timeStringValue, _timeFormat, CultureInfo.InvariantCulture, out _))
+				{
+					return ValidationResult.Success;
+				}
+			}
+
+			return new ValidationResult($"El campo {validationContext.DisplayName} debe tener el formato de hora '{_timeFormat}'.");
+		}
+	}
+	public class fileValidator : ValidationAttribute
+	{
+		public fileValidator()
+		{
+			ErrorMessage = "Solo se permiten archivos PDF.";
+		}
+
+		protected override ValidationResult IsValid(object value, ValidationContext validationContext)
+		{
+			if (value is IFormFile file)
+			{
+				var extension = Path.GetExtension(file.FileName)?.ToLowerInvariant();
+				var isPdf = extension == ".pdf" && file.ContentType == "application/pdf";
+
+				if (!isPdf)
+					return new ValidationResult(ErrorMessage);
+			}
+
+			return ValidationResult.Success!;
 		}
 	}
 }

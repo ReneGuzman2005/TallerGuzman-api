@@ -11,7 +11,7 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 		{
 			EmploymentSalaryRepository = _EmploymentSalaryRepository;
 		}
-		public async Task<ApiResponse<ApiRespondeId>> updateNewEmploymentSalary(IUpdateNewEmploymentSalaryInterface data)
+		public async Task<ApiResponse<ApiResponseId>> updateNewEmploymentSalary(IUpdateNewEmploymentSalaryInterface data)
 		{
 			try
 			{
@@ -19,14 +19,14 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 
 				if (!result)
 				{
-					return new ApiResponse<ApiRespondeId>
+					return new ApiResponse<ApiResponseId>
 						(
 							false,
 							"Error al actualizar usuario",
 							500
 						);
 				}
-				return new ApiResponse<ApiRespondeId>
+				return new ApiResponse<ApiResponseId>
 					(
 						true,
 						"exit",
@@ -36,7 +36,7 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<ApiRespondeId>(
+				return new ApiResponse<ApiResponseId>(
 					false,
 					"datos no actualizados.",
 					400

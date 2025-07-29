@@ -3,7 +3,7 @@
 
 namespace asiastencias_api.Src.Module.Accounts.Domain.Models
 {
-	public class UpdateAccountModel : IUpdateAcccountInterface
+	public class UpdateAccountModel : IUpdateAccountInterface
 	{
 		public int id { get; set; }
 		public string fullName { get; set; }

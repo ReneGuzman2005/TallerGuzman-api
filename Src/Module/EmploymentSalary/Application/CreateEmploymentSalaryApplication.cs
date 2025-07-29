@@ -12,7 +12,7 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 			EmploymentSalaryRepository = _EmploymentSalaryRepository;
 		}
 
-		public async Task<ApiResponse<ApiRespondeId>> createEmploymentSalary(ICreateEmploymentSalaryInterface data)
+		public async Task<ApiResponse<ApiResponseId>> createEmploymentSalary(ICreateEmploymentSalaryInterface data)
 		{
 			try
 			{
@@ -20,7 +20,7 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 
 				if (!result.success)
 				{
-					return new ApiResponse<ApiRespondeId>
+					return new ApiResponse<ApiResponseId>
 						(
 							false,
 							"Error al insertar salario",
@@ -28,18 +28,18 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 						);
 				}
 
-				return new ApiResponse<ApiRespondeId>
+				return new ApiResponse<ApiResponseId>
 					(
 						true,
 						"exit",
 						201,
-						new ApiRespondeId { Id = result.id }
+						new ApiResponseId { Id = result.id }
 					);
 			}
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<ApiRespondeId>(
+				return new ApiResponse<ApiResponseId>(
 					false,
 					"Validación de negocio fallida.",
 					400

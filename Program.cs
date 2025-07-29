@@ -1,8 +1,5 @@
 using asiastencias_api.DataBase;
 
-using asiastencias_api.common.middleware;
-using asiastencias_api.Src.Module;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +10,8 @@ DotNetEnv.Env.Load("credenciales.env");
 VerificationDB.VeryficationConnection();
 
 builder.Services.AddScoped<Idb, DB>();
+
+builder.Services.AddSingleton<CloudinaryService>();
 
 builder.Services.AddProjectServices(builder.Configuration);
 
@@ -39,7 +38,7 @@ app.MapGet("/", () => "API asiastencias funcionando");
 
 // Middlewares
 app.UseMiddleware<ErrorHandlingMiddleware>();
-app.UseMiddleware<loggingMiddleware>();
+app.UseMiddleware<LoggingMiddleware>();
 
 // Swagger UI solo en desarrollo
 if (app.Environment.IsDevelopment())

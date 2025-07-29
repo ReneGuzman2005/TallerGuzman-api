@@ -18,7 +18,7 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 
 		}
 
-		public async Task<ApiResponse<ApiRespondeId>> deleteAccount(IDeleteAcccountInterface data)
+		public async Task<ApiResponse<ApiResponseId>> deleteAccount(IDeleteAccountInterface data)
 		{
 			try
 			{
@@ -27,14 +27,14 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 
 				if (!result)
 				{
-					return new ApiResponse<ApiRespondeId>(
+					return new ApiResponse<ApiResponseId>(
 						false,
 						"usuario no encontrado",
 						500
 					);
 
 				}
-				return new ApiResponse<ApiRespondeId>
+				return new ApiResponse<ApiResponseId>
 					(
 						true,
 						"exit",
@@ -44,7 +44,7 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<ApiRespondeId>(
+				return new ApiResponse<ApiResponseId>(
 					false,
 					"datos no actualizados.",
 					400

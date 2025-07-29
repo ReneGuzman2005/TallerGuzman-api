@@ -5,6 +5,7 @@ using asiastencias_api.Src.Module.Accounts.Domain;
 using asiastencias_api.Src.Module.Accounts.Infrastructure.Models;
 using Microsoft.Extensions.Configuration;
 
+namespace asiastencias_api.Src.Module.Accounts.Infrastructure;
 public static class AccountsModuleServices
 {
 	public static void AddAccountsModule(this IServiceCollection services, IConfiguration configuration)

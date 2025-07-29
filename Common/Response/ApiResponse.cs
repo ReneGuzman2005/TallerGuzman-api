@@ -1,6 +1,4 @@
-﻿
-
-namespace asiastencias_api.Common.Response
+﻿namespace asiastencias_api.Common.Response
 {
 	public class ApiResponse<T>
 	{

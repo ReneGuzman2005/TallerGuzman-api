@@ -24,7 +24,8 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Models
 					idEmployment = data.idEmployment,
 					salaryMonth = data.salaryMonth,
 					salaryHours = data.salaryHours,
-					salaryExtraHours = data.salaryExtraHours
+					salaryExtraHours = data.salaryExtraHours,
+					standardDailyHours = data.standardDailyHours,
 				};
 
 				var id = await connection.ExecuteScalarAsync<int?>(CreateEmploymentSalaryQuery.CreateEmploymentSalary(), parament);
@@ -69,7 +70,8 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Models
 					id = data.id,
 					salaryMonth = data.salaryMonth,
 					salaryHours = data.salaryHours,
-					salaryExtraHours = data.salaryExtraHours
+					salaryExtraHours = data.salaryExtraHours,
+					standardDailyHours = data.standardDailyHours
 				};
 
 				var result = await connection.ExecuteAsync(UpdateEmploymentSalaryQuery.UpdateEmploymentSalary(), paramet);

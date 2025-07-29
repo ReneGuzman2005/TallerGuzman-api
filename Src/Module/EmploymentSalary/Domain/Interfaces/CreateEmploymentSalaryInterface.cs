@@ -6,12 +6,11 @@
 		decimal salaryMonth { get; set; }
 		decimal salaryHours { get; set; }
 		decimal salaryExtraHours { get; set; }
-
+		int? standardDailyHours { get; set; }
 	}
 	public interface ICreateEmploymentSalaryResultInterface
 	{
 		bool success { get; set; }
-
 		int? id { get; set; }
 	}
 }

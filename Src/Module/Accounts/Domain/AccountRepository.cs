@@ -7,17 +7,17 @@ namespace asiastencias_api.Src.Module.Accounts.Domain
 	{
 		Task<bool> checkUsernameExists(ICheckUsernameExists data);
 
-		Task<ICreateAccountResultInterface> createAccount(ICreateAcccountInterface data);
+		Task<ICreateAccountResultInterface> createAccount(ICreateAccountInterface data);
 
 		Task<ILoginResultInterface> login(ILoginInterface data);
 
 		Task<ICreateAccessTokenResultInterface> createAccessToken(ICreateAccessTokenInterface data);
 
-		Task<List<IReadAcccountsResultInterface>> readAccount();
+		Task<List<IReadAccountsResultInterface>> readAccount();
 
-		Task<bool> updateAccount(IUpdateAcccountInterface data);
+		Task<bool> updateAccount(IUpdateAccountInterface data);
 
-		Task<bool> deleteAccount(IDeleteAcccountInterface data);
+		Task<bool> deleteAccount(IDeleteAccountInterface data);
 
 		Task<bool> deleteAccessToken(IDeleteAccessTokenInterface data);
 	}

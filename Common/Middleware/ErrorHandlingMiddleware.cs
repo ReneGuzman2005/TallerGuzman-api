@@ -1,7 +1,4 @@
-﻿
-
-
-namespace asiastencias_api.Common.Middleware
+﻿namespace asiastencias_api.Common.Middleware
 {
 	public class ErrorHandlingMiddleware
 	{

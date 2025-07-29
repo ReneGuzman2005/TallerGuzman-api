@@ -1,11 +1,11 @@
 ﻿
 
-namespace asiastencias_api.common.middleware
+namespace asiastencias_api.Common.Middleware
 {
-	public class loggingMiddleware
+	public class LoggingMiddleware
 	{
 		private readonly RequestDelegate _next;
-		public loggingMiddleware(RequestDelegate next)
+		public LoggingMiddleware(RequestDelegate next)
 		{
 			_next = next;
 		}

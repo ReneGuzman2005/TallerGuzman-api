@@ -3,7 +3,7 @@
 
 namespace asiastencias_api.Src.Module.Accounts.Domain.Models
 {
-	public class CreateAccountModel : ICreateAcccountInterface
+	public class CreateAccountModel : ICreateAccountInterface
 	{
 		public string fullName { get; set; }
 		public string email { get; set; }

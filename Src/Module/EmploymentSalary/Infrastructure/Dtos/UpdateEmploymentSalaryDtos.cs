@@ -14,6 +14,9 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Dtos
 		[DecimalValidator]
 		[Required]
 		public decimal? salaryExtraHours { get; set; }
+		[Required]
+		[Range(1, 10)]
+		public int? standardDailyHours { get; set; }
 	}
 
 	public class UpdateEmploymentSalaryParamsDtos

@@ -3,23 +3,30 @@
 	public class CreateEmploymentSalaryQuery
 	{
 		public static string CreateEmploymentSalary() =>
-			   @"
-				INSERT INTO tg_employment_salary 
-					(
-						salary_month,
-						salary_hours,
-						salary_extra_hours,
-						start_date, 
-						id_tg_employment
-					)
-				  VALUES 
-					(
-						@salaryMonth,
-						@salaryHours,
-						@salaryExtraHours,
-						CURRENT_DATE,
-						@idEmployment
-					)
-				RETURNING id;";
+			@"
+            INSERT INTO tg_employment_salary (
+                salary_month,
+                salary_hours,
+                salary_extra_hours,
+                start_date,
+                id_tg_employment
+            )
+            VALUES (
+                @salaryMonth,
+                @salaryHours,
+                @salaryExtraHours,
+                CURRENT_DATE,
+                @idEmployment
+            );
+
+            UPDATE tg_employment
+
+            SET standard_daily_hours = @standardDailyHours
+
+            WHERE id = @idEmployment
+
+            RETURNING id;
+            ";
+
 	}
 }

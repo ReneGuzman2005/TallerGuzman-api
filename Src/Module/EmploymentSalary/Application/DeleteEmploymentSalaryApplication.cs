@@ -12,7 +12,7 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 			EmploymentSalaryRepository = _EmploymentSalaryRepository;
 		}
 
-		public async Task<ApiResponse<ApiRespondeId>> deleteEmploymentSalary(IDeleteEmploymentSalaryInterface data)
+		public async Task<ApiResponse<ApiResponseId>> deleteEmploymentSalary(IDeleteEmploymentSalaryInterface data)
 		{
 			try
 			{
@@ -20,14 +20,14 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 
 				if (!result)
 				{
-					return new ApiResponse<ApiRespondeId>(
+					return new ApiResponse<ApiResponseId>(
 						false,
 						"Empleado no encontrado",
 						500
 					);
 
 				}
-				return new ApiResponse<ApiRespondeId>
+				return new ApiResponse<ApiResponseId>
 					(
 						true,
 						"exit",
@@ -37,7 +37,7 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Application
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<ApiRespondeId>(
+				return new ApiResponse<ApiResponseId>(
 					false,
 					"datos no eliminados.",
 					400

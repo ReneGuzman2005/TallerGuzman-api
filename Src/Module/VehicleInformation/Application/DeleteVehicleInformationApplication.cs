@@ -13,21 +13,21 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Application
 			VehicleInformationRepository = _vehicleInformationRepository;
 		}
 
-		public async Task<ApiResponse<ApiRespondeId>> deleteVehicleInformation(IDeleteVehicleInformationInterface data)
+		public async Task<ApiResponse<ApiResponseId>> deleteVehicleInformation(IDeleteVehicleInformationInterface data)
 		{
 			try
 			{
 				var result = await VehicleInformationRepository.deleteVehicleInformation(data);
 				if (!result)
 				{
-					return new ApiResponse<ApiRespondeId>(
+					return new ApiResponse<ApiResponseId>(
 						false,
 						"Información del Vehículo no encontrada o no se pudo eliminar",
 						500
 					);
 
 				}
-				return new ApiResponse<ApiRespondeId>
+				return new ApiResponse<ApiResponseId>
 					(
 						true,
 						"exit",
@@ -37,7 +37,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Application
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<ApiRespondeId>(
+				return new ApiResponse<ApiResponseId>(
 					false,
 					"Datos de Información del Vehículo no eliminados.",
 					400

@@ -15,7 +15,7 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 			AccountRepository = _accountRepository;
 		}
 
-		public async Task<ApiResponse<ApiRespondeId>> deleteAccessToken(IDeleteAccessTokenInterface data)
+		public async Task<ApiResponse<ApiResponseId>> deleteAccessToken(IDeleteAccessTokenInterface data)
 		{
 			try
 			{
@@ -23,13 +23,13 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 
 				if (!result)
 				{
-					return new ApiResponse<ApiRespondeId>(
+					return new ApiResponse<ApiResponseId>(
 						false,
 						"Error al eliminar token",
 						500
 					);
 				}
-				return new ApiResponse<ApiRespondeId>
+				return new ApiResponse<ApiResponseId>
 					(
 						true,
 						"exit",
@@ -39,7 +39,7 @@ namespace asiastencias_api.Src.Module.Accounts.Application
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<ApiRespondeId>(
+				return new ApiResponse<ApiResponseId>(
 					false,
 					"datos no actualizados.",
 					400

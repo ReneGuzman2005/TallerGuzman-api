@@ -13,7 +13,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Application
 			VehicleInformationRepository = _vehicleInformationRepository;
 		}
 
-		public async Task<ApiResponse<ApiRespondeId>> updateVehicleInformation(IUpdateVehicleInformationInterface data)
+		public async Task<ApiResponse<ApiResponseId>> updateVehicleInformation(IUpdateVehicleInformationInterface data)
 		{
 			try
 			{
@@ -21,7 +21,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Application
 
 				if (!result)
 				{
-					return new ApiResponse<ApiRespondeId>
+					return new ApiResponse<ApiResponseId>
 						(
 							false,
 							"Información del Vehículo no encontrada o no se pudo actualizar",
@@ -30,19 +30,19 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Application
 				}
 
 
-				return new ApiResponse<ApiRespondeId>
+				return new ApiResponse<ApiResponseId>
 					(
 						true,
 						"exit",
 						200,
-						new ApiRespondeId { Id = data.id }
+						new ApiResponseId { Id = data.id }
 					);
 
 			}
 			catch (Exception ex)
 			{
 				logHelper.WriteLog(ex.Message, "WARNING");
-				return new ApiResponse<ApiRespondeId>(
+				return new ApiResponse<ApiResponseId>(
 					false,
 					"Validación de negocio fallida al actualizar Información del Vehículo.",
 					400
