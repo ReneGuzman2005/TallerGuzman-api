@@ -22,7 +22,7 @@ namespace asiastencias_api.Src.Module.WorkHours.Application
 				{
 					return new ApiResponse<IReadWorkHoursByEmploymentDayResultInterface>(
 						false,
-						"Orden de Trabajo no encontrada",
+						"Empleado no encontrado o no activo",
 						404
 					);
 				}
@@ -39,7 +39,7 @@ namespace asiastencias_api.Src.Module.WorkHours.Application
 				logHelper.WriteLog(ex.Message, "WARNING");
 				return new ApiResponse<IReadWorkHoursByEmploymentDayResultInterface>(
 					false,
-					"Error al buscar Orden de Trabajo.",
+					"Error al buscar empleado activo",
 					400
 				);
 			}

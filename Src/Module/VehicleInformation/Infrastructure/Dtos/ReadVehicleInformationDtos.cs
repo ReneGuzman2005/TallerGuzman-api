@@ -3,8 +3,9 @@
 	public class ReadVehicleInformationParamsDtos
 	{
 		[Required]
-		[IdValidator]
-		public int id { get; set; }
+		[StringValidator(3, 90)]
+		public string? searchTerm { get; set; }
+
 	}
 
 }

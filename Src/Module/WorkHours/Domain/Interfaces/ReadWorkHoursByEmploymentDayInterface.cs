@@ -9,6 +9,7 @@
 	public interface IReadWorkHoursByEmploymentDayResultInterface
 	{
 		int id { get; set; }
+		TimeSpan? startTime { get; set; }
 		string totalHours { get; set; }
 		string fullName { get; set; }
 	}

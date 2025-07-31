@@ -6,7 +6,7 @@
 		[StringValidator(6, 15)]
 		public string plates { get; set; }
 		[Required]
-		[StringValidator(2, 20)]
+		[StringValidator(2, 90)]
 		public string owner { get; set; }
 
 		[StringValidator(10, 100)]

@@ -51,10 +51,10 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Models
 
 				var parameters = new ReadVehicleInformationModel
 				{
-					id = data.id
+					searchTerm = data.searchTerm,
 				};
 
-				var result = await connection.QueryFirstOrDefaultAsync<ReadVehicleInformationResultModel>(ReadVehicleInformationQuery.ReadVehicleInformationById(), parameters);
+				var result = await connection.QueryFirstOrDefaultAsync<ReadVehicleInformationResultModel>(ReadVehicleInformationQuery.ReadVehicleInformation(), parameters);
 
 				return result;
 			}

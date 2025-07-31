@@ -1,6 +1,7 @@
 ﻿using asiastencias_api.Src.Module.VehicleInformation.Application;
 using asiastencias_api.Src.Module.VehicleInformation.Domain.Models;
 using asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Dtos;
+using System.Numerics;
 
 
 namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Controllers
@@ -54,7 +55,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Controll
 			return Ok(result);
 		}
 
-		[HttpGet("{id}")]
+		[HttpGet("{searchTerm}")]
 		public async Task<IActionResult> readVehicleInformation([FromRoute] ReadVehicleInformationParamsDtos paramDtos)
 		{
 			if (!ModelState.IsValid)
@@ -62,7 +63,7 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Infrastructure.Controll
 
 			var element = new ReadVehicleInformationModel
 			{
-				id = paramDtos.id
+				searchTerm = paramDtos.searchTerm
 			};
 
 			var result = await readVehicleInformationApplication.readVehicleInformation(element);

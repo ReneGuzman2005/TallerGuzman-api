@@ -1,5 +1,6 @@
 ﻿using asiastencias_api.Src.Module.WorkHours.Domain;
 using asiastencias_api.Src.Module.WorkHours.Domain.Interfaces;
+using asiastencias_api.Src.Module.WorkHours.Domain.Models;
 
 namespace asiastencias_api.Src.Module.WorkHours.Application
 {
@@ -16,7 +17,27 @@ namespace asiastencias_api.Src.Module.WorkHours.Application
 		{
 			try
 			{
-				var result = await workHoursRepository.updateWorkHours(data);
+
+				var workHoursCalculator = await workHoursRepository.WorkHoursCalculator(new WorkHoursCalculatorModel { id = data.id });
+
+				var startTime = workHoursCalculator.startTime;
+				var endTime = data.endTime.Value;
+				var standardDailyHours = workHoursCalculator.standardDailyHours;
+
+				decimal totalHours = (decimal)(endTime - startTime).TotalHours;
+				decimal extraHours = Math.Max(0, totalHours - standardDailyHours);
+
+				Console.WriteLine($"[DEBUG] totalHours: {totalHours}, extraHours: {extraHours}");
+
+				var updateData = new UpdateWorkHoursModel
+				{
+					id = data.id,
+					endTime = endTime,
+					totalHours = totalHours,
+					extraHours = extraHours
+				};
+
+				var result = await workHoursRepository.updateWorkHours(updateData);
 
 				if (!result)
 				{

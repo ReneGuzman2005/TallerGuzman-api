@@ -113,5 +113,24 @@ namespace asiastencias_api.Src.Module.WorkHours.Infrastructure.Models
 				throw;
 			}
 		}
+		public async Task<IWorkHoursCalculatorResultInterface> WorkHoursCalculator(IWorkHoursCalculatorInterface data)
+		{
+			try
+			{
+				using var connection = db.db();
+				var parameters = new WorkHoursCalculatorModel
+				{
+					id = data.id,
+				};
+				var result = await connection.QueryFirstOrDefaultAsync<WorkHoursCalculatorResultModel>(WorkHoursCalculatorQuery.workHoursCalculator(), parameters);
+
+				return result;
+			}
+			catch (Exception ex)
+			{
+				logHelper.WriteLog(ex.Message, "------ERROR----- MODEL.workHoursCalculator");
+				throw;
+			}
+		}
 	}
 }

@@ -20,7 +20,7 @@ namespace asiastencias_api.Src.Module.EmploymentSalary.Infrastructure.Dtos
 		public decimal salaryExtraHours { get; set; }
 		[Required]
 		[Range(1, 10)]
-		public int? standardDailyHours { get; set; }
+		public decimal? standardDailyHours { get; set; }
 
 	}
 	public class CreateEmploymentSalaryResultDtos : CreateEmploymentSalaryResultModel

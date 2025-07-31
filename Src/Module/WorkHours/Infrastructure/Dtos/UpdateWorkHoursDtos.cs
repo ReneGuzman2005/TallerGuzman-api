@@ -4,8 +4,6 @@
 	{
 		[TimeSpanValidator("hh\\:mm")]
 		public TimeSpan? endTime { get; set; }
-		public int totalHours { get; set; }
-		public int extraHours { get; set; }
 	}
 	public class UpdateWorkHoursParamsDtos
 	{

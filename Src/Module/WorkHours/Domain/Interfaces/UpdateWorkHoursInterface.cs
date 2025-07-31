@@ -4,7 +4,7 @@
 	{
 		int id { get; set; }
 		TimeSpan? endTime { get; set; }
-		int totalHours { get; set; }
-		int extraHours { get; set; }
+		decimal? totalHours { get; set; }
+		decimal? extraHours { get; set; }
 	}
 }

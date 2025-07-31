@@ -60,7 +60,7 @@ namespace asiastencias_api.Src.Module.WorkHours.Infrastructure.Controllers
 			return StatusCode(result.StatusCode, result);
 		}
 
-		[HttpGet]
+		[HttpGet("{idEmployment}")]
 		public async Task<IActionResult> readWorkHoursByEmploymentDay([FromRoute] ReadWorkHoursByEmploymentDayParamsDtos paramsDtos)
 		{
 			if (!ModelState.IsValid)
@@ -84,8 +84,6 @@ namespace asiastencias_api.Src.Module.WorkHours.Infrastructure.Controllers
 			{
 				id = paramsDtos.id,
 				endTime = bodyDtos.endTime,
-				totalHours = bodyDtos.totalHours,
-				extraHours = bodyDtos.extraHours
 			};
 			var result = await updateWorkHoursApplication.updateWorkHours(element);
 			return StatusCode(result.StatusCode, result);

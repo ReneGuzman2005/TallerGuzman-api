@@ -7,6 +7,8 @@ namespace asiastencias_api.Src.Module.Accounts.Domain
 	{
 		Task<bool> checkUsernameExists(ICheckUsernameExists data);
 
+		Task<bool> checkEmploymentIsverified(ICheckEmploymentIsverifiedInterface data);
+
 		Task<ICreateAccountResultInterface> createAccount(ICreateAccountInterface data);
 
 		Task<ILoginResultInterface> login(ILoginInterface data);

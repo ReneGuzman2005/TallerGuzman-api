@@ -11,6 +11,7 @@ namespace asiastencias_api.Src.Module.WorkHours.Domain.Models
 	{
 		public int id { get; set; }
 		public string totalHours { get; set; }
+		public TimeSpan? startTime { get; set; }
 		public string fullName { get; set; }
 	}
 }

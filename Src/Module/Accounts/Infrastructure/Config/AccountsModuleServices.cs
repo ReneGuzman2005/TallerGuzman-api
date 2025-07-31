@@ -12,6 +12,7 @@ public static class AccountsModuleServices
 	{
 		services.AddScoped<IAccountRepository, AccountModel>();
 
+		services.AddScoped<CheckEmploymentIsverifiedApplication>();
 		services.AddScoped<CreateAccountApplication>();
 		services.AddScoped<ReadAccountsApplication>();
 		services.AddScoped<UpdateAccountApplication>();

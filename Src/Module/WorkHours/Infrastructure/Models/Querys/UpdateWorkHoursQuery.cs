@@ -9,7 +9,7 @@
 		    SET
 				end_time = @endTime,
 				total_hours = @totalHours,
-				extra_hours = @extraHopurs,
+				extra_hours = @extraHours,
 				updated_at = CURRENT_TIMESTAMP
 
 			WHERE id = @id;";

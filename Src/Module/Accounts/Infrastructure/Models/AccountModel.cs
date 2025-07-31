@@ -45,6 +45,26 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Models
 				throw;
 			}
 		}
+		public async Task<bool> checkEmploymentIsverified(ICheckEmploymentIsverifiedInterface data)
+		{
+			try
+			{
+				using var connection = db.db();
+
+				var parament = new CheckEmploymentIsverifiedModel
+				{
+					id = data.id
+				};
+
+				var result = await connection.QueryFirstOrDefaultAsync<int?>(CheckEmploymentIsVerifiedQuery.CheckEmploymentIsVerified(), parament);
+				return result == 1;
+			}
+			catch (Exception ex)
+			{
+				logHelper.WriteLog(ex.Message, "------ERROR----- MODEL.checkEmploymentIsverified");
+				throw;
+			}
+		}
 
 		public async Task<ICreateAccountResultInterface> createAccount(ICreateAccountInterface data)
 		{

@@ -12,6 +12,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 	{
 
 		private readonly CreateAccountApplication createAccountApplication;
+		private readonly CheckEmploymentIsverifiedApplication checkEmploymentIsverifiedApplication;
 		private readonly ReadAccountsApplication readAccountsApplication;
 		private readonly UpdateAccountApplication updateAccountApplication;
 		private readonly DeleteAccountApplication deleteAccountApplication;
@@ -22,6 +23,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 		public AccountController
 			(
 				CreateAccountApplication _createAccountApp,
+				CheckEmploymentIsverifiedApplication _checkEmploymentIsverifiedApplication,
 				ReadAccountsApplication _readAccountsApplication,
 				UpdateAccountApplication _updateAccountApplication,
 				DeleteAccountApplication _deleteAccountApplication,
@@ -30,6 +32,7 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 			)
 		{
 			createAccountApplication = _createAccountApp;
+			checkEmploymentIsverifiedApplication = _checkEmploymentIsverifiedApplication;
 			readAccountsApplication = _readAccountsApplication;
 			updateAccountApplication = _updateAccountApplication;
 			deleteAccountApplication = _deleteAccountApplication;
@@ -83,7 +86,18 @@ namespace asiastencias_api.Src.Module.Accounts.Infrastructure.Controllers
 			var result = await readAccountsApplication.readAccount();
 			return Ok(result);
 		}
-
+		[HttpGet("Isverified/{id}/employment")]
+		public async Task<IActionResult> UpdateAccount([FromRoute] checkEmploymentIsverifiedDtos paramDtos)
+		{
+			if (!ModelState.IsValid)
+				return BadRequest(ModelState);
+			var element = new CheckEmploymentIsverifiedModel
+			{
+				id = paramDtos.id,
+			};
+			var result = await checkEmploymentIsverifiedApplication.checkEmploymentIsverified(element);
+			return StatusCode(result.StatusCode, result);
+		}
 		[HttpPut("{id}")]
 		public async Task<IActionResult> UpdateAccount([FromRoute] UpdateAccountParamDtos paramDtos, [FromBody] UpdateAccountBodyDtos bodyDtos)
 		{

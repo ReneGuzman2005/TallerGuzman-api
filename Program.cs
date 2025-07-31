@@ -16,7 +16,12 @@ builder.Services.AddSingleton<CloudinaryService>();
 builder.Services.AddProjectServices(builder.Configuration);
 
 // Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+	.AddNewtonsoftJson(options =>
+	{
+		options.SerializerSettings.Converters.Add(new Newtonsoft.Json.Converters.StringEnumConverter());
+	});
+
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

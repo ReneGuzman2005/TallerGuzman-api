@@ -2,7 +2,7 @@
 {
 	public static class ReadVehicleInformationQuery
 	{
-		public static string ReadVehicleInformationById() =>
+		public static string ReadVehicleInformation() =>
 			@"
 				SELECT
 
@@ -16,7 +16,11 @@
 
 				FROM tg_vehicle_information
 
-				WHERE id = @id AND deleted_at IS NULL;";
-
+				WHERE deleted_at IS NULL
+				  AND (
+						plates ILIKE '%' || @searchTerm || '%'
+					 OR owner ILIKE '%' || @searchTerm || '%'
+					 OR description ILIKE '%' || @searchTerm || '%'
+				  );";
 	}
 }

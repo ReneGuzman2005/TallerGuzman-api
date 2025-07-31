@@ -13,6 +13,7 @@ namespace asiastencias_api.Src.Module.WorkHours.Infrastructure.Config
 			services.AddScoped<CreateWorkHoursApplication>();
 			services.AddScoped<ReadWorkHoursByEmploymentDayApplication>();
 			services.AddScoped<FilterWorkHoursApplication>();
+			services.AddScoped<WorkHoursCalculatorApplication>();
 			services.AddScoped<UpdateWorkHoursApplication>();
 		}
 	}

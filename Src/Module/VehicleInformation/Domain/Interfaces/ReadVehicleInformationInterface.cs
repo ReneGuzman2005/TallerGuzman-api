@@ -2,7 +2,8 @@
 {
 	public interface IReadVehicleInformationInterface
 	{
-		int id { get; set; }
+		string? searchTerm { get; set; }
+
 	}
 
 	public interface IReadVehicleInformationResultInterface

@@ -4,7 +4,8 @@ namespace asiastencias_api.Src.Module.VehicleInformation.Domain.Models
 {
 	public class ReadVehicleInformationModel : IReadVehicleInformationInterface
 	{
-		public int id { get; set; }
+		public string? searchTerm { get; set; }
+
 	}
 
 	public class ReadVehicleInformationResultModel : IReadVehicleInformationResultInterface

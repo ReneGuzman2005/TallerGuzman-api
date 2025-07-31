@@ -21,7 +21,9 @@
 
             UPDATE tg_employment
 
-            SET standard_daily_hours = @standardDailyHours
+            SET 
+            standard_daily_hours = @standardDailyHours,
+            is_verified = true
 
             WHERE id = @idEmployment
 

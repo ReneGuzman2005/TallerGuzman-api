@@ -41,7 +41,7 @@ namespace asiastencias_api.Src.Module.WorkHours.Application
 				logHelper.WriteLog(ex.Message, "WARNING");
 				return new ApiResponse<ApiResponseId>(
 					false,
-					"Validación de negocio fallida al crear Información del Vehículo.",
+					"Validación de negocio fallida al insertar horario de entrada.",
 					400
 				);
 			}
