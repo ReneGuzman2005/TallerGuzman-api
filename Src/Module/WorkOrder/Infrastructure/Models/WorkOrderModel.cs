@@ -86,6 +86,23 @@ namespace asiastencias_api.Src.Module.WorkOrder.Infrastructure.Models
 				throw;
 			}
 		}
+		public async Task<IReadNumberWorkOrderResultInterface> readNumberWorkOrder()
+		{
+			try
+			{
+				using var connection = db.db();
+
+				var result = await connection.ExecuteScalarAsync<int?>(ReadNumberWorkOrderQuery.ReadNumberWorkOrder());
+
+				return new ReadNumberWorkOrderResultModel { numberWorkOrder = result };
+
+			}
+			catch (Exception ex)
+			{
+				logHelper.WriteLog(ex.Message, "------ERROR----- MODEL.readNumberWorkOrder");
+				throw;
+			}
+		}
 
 		public async Task<List<IFilterWorkOrdersResultInterface>> filterWorkOrders(IFilterWorkOrdersInterface data)
 		{

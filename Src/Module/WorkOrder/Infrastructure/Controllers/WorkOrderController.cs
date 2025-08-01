@@ -11,6 +11,7 @@ namespace asiastencias_api.Src.Module.WorkOrder.Infrastructure.Controllers
 	{
 		private readonly CreateWorkOrderApplication createWorkOrderApplication;
 		private readonly ReadWorkOrderApplication readWorkOrderApplication;
+		private readonly ReadNumberWorkOrderApplication readNumberWorkOrderApplication;
 		private readonly FilterWorkOrderApplication filterWorkOrderApplication;
 		private readonly UpdateWorkOrderApplication updateWorkOrderApplication;
 		private readonly DeleteWorkOrderApplication deleteWorkOrderApplication;
@@ -19,6 +20,7 @@ namespace asiastencias_api.Src.Module.WorkOrder.Infrastructure.Controllers
 			(
 				CreateWorkOrderApplication _createWorkOrderApp,
 				ReadWorkOrderApplication _readWorkOrderApp,
+				ReadNumberWorkOrderApplication _readNumberWorkOrderApplication,
 				FilterWorkOrderApplication _filterWorkOrdersApp,
 				UpdateWorkOrderApplication _updateWorkOrderApp,
 				DeleteWorkOrderApplication _deleteWorkOrderApp
@@ -26,6 +28,7 @@ namespace asiastencias_api.Src.Module.WorkOrder.Infrastructure.Controllers
 		{
 			createWorkOrderApplication = _createWorkOrderApp;
 			readWorkOrderApplication = _readWorkOrderApp;
+			readNumberWorkOrderApplication = _readNumberWorkOrderApplication;
 			filterWorkOrderApplication = _filterWorkOrdersApp;
 			updateWorkOrderApplication = _updateWorkOrderApp;
 			deleteWorkOrderApplication = _deleteWorkOrderApp;
@@ -53,6 +56,12 @@ namespace asiastencias_api.Src.Module.WorkOrder.Infrastructure.Controllers
 		public async Task<IActionResult> readWorkOrder()
 		{
 			var result = await readWorkOrderApplication.readWorkOrder();
+			return Ok(result);
+		}
+		[HttpGet("numberWorkOrder")]
+		public async Task<IActionResult> readNumberWorkOrder()
+		{
+			var result = await readNumberWorkOrderApplication.readNumberWorkOrder();
 			return Ok(result);
 		}
 

@@ -13,6 +13,7 @@ namespace asiastencias_api.Src.Module.WorkOrder.Infrastructure.Config
 			services.AddScoped<CreateWorkOrderApplication>();
 			services.AddScoped<CreateDocumentWorkOrderApplication>();
 			services.AddScoped<ReadWorkOrderApplication>();
+			services.AddScoped<ReadNumberWorkOrderApplication>();
 			services.AddScoped<FilterWorkOrderApplication>();
 			services.AddScoped<UpdateWorkOrderApplication>();
 			services.AddScoped<DeleteWorkOrderApplication>();

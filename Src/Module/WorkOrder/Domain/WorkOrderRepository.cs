@@ -10,6 +10,7 @@ namespace asiastencias_api.Src.Module.WorkOrder.Domain.Interfaces
 		Task<ICreateDocumentWorkOrderResultInterface> createDocumentWorkOrder(ICreateDocumentWorkOrderInterface data);
 		Task<List<IFilterWorkOrdersResultInterface>> filterWorkOrders(IFilterWorkOrdersInterface data);
 		Task<List<IReadWorkOrderInterface>> readWorkOrder();
+		Task<IReadNumberWorkOrderResultInterface> readNumberWorkOrder();
 		Task<bool> updateWorkOrder(IUpdateWorkOrderInterface data);
 		Task<bool> deleteWorkOrder(IDeleteWorkOrderInterface data);
 	}
